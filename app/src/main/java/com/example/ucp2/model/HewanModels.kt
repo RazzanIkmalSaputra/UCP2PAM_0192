@@ -1,2 +1,13 @@
 package com.example.ucp2.model
 
+import com.google.gson.annotations.SerializedName
+
+data class Hewan(
+    val id: Int = 0,
+    val nama: String,
+    val jenis: String,
+    @SerializedName("tanggal_lahir")
+    val tanggalLahir: String? = null,
+    val harga: Int,
+    val status: String = "tersedia"
+)
