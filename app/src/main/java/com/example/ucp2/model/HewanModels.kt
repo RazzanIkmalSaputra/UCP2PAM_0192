@@ -27,3 +27,8 @@ data class HewanListResponse(
     val data: List<Hewan>
 )
 
+data class HewanSingleResponse(
+    val success: Boolean,
+    val message: String,
+    val data: Hewan? = null
+)
