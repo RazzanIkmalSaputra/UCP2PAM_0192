@@ -9,6 +9,7 @@ import com.example.ucp2.model.RegisterRequest
 import com.example.ucp2.model.RegisterResponse
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -47,4 +48,8 @@ interface ApiService {
         @Body request: HewanRequest
     ): Response<HewanSingleResponse>
 
+    @DELETE("hewan/{id}")
+    suspend fun deleteHewan(
+        @Path("id") id: Int
+    ): Response<HewanSingleResponse>
 }
