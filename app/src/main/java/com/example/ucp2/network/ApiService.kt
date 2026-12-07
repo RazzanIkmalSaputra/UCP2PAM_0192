@@ -11,6 +11,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface ApiService {
@@ -37,6 +38,12 @@ interface ApiService {
 
     @POST("hewan")
     suspend fun createHewan(
+        @Body request: HewanRequest
+    ): Response<HewanSingleResponse>
+
+    @PUT("hewan/{id}")
+    suspend fun updateHewan(
+        @Path("id") id: Int,
         @Body request: HewanRequest
     ): Response<HewanSingleResponse>
 
