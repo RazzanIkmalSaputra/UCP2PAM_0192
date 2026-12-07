@@ -1,6 +1,7 @@
 package com.example.ucp2.network
 
 import com.example.ucp2.model.HewanListResponse
+import com.example.ucp2.model.HewanRequest
 import com.example.ucp2.model.HewanSingleResponse
 import com.example.ucp2.model.LoginRequest
 import com.example.ucp2.model.LoginResponse
@@ -33,4 +34,10 @@ interface ApiService {
     suspend fun getHewanById(
         @Path("id") id: Int
     ): Response<HewanSingleResponse>
+
+    @POST("hewan")
+    suspend fun createHewan(
+        @Body request: HewanRequest
+    ): Response<HewanSingleResponse>
+
 }
