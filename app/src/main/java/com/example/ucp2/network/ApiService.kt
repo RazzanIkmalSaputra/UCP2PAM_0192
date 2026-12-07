@@ -1,11 +1,13 @@
 package com.example.ucp2.network
 
+import com.example.ucp2.model.HewanListResponse
 import com.example.ucp2.model.LoginRequest
 import com.example.ucp2.model.LoginResponse
 import com.example.ucp2.model.RegisterRequest
 import com.example.ucp2.model.RegisterResponse
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
 
 interface ApiService {
@@ -20,5 +22,9 @@ interface ApiService {
     suspend fun register(
         @Body request: RegisterRequest
     ): Response<RegisterResponse>
+
+    // --- HEWAN CRUD ENDPOINTS (Diproteksi JWT via AuthInterceptor) ---
+    @GET("hewan")
+    suspend fun getAllHewan(): Response<HewanListResponse>
 
 }
