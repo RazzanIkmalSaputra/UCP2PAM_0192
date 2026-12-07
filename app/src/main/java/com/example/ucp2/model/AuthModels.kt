@@ -10,3 +10,9 @@ data class RegisterRequest(
     val email: String,
     val password: String
 )
+
+data class UserData(
+    val id: String,
+    val username: String,
+    val email: String? = null
+)
