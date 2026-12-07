@@ -16,3 +16,14 @@ data class UserData(
     val username: String,
     val email: String? = null
 )
+
+data class LoginResponse(
+    val message: String,
+    val token: String,
+    val user: UserData
+)
+
+data class RegisterResponse(
+    val message: String,
+    val data: UserData? = null
+)
