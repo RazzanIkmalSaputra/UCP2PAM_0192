@@ -20,3 +20,10 @@ data class HewanRequest(
     val harga: Int,
     val status: String
 )
+
+data class HewanListResponse(
+    val success: Boolean,
+    val message: String,
+    val data: List<Hewan>
+)
+
